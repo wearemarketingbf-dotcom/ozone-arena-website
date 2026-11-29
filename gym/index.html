@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O’ZONE GYM · Own your zone</title>
+<meta name="description" content="O’ZONE GYM · the performance gym inside the O’ZONE destination in Karachi · technique first · built for focus · open to every level · opening soon">
+<meta name="theme-color" content="#1F696A">
+<meta property="og:title" content="O’ZONE GYM · Own your zone">
+<meta property="og:description" content="The performance gym inside the O’ZONE destination in Karachi · opening soon">
+<meta property="og:image" content="media/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F696A'/%3E%3Cpath d='M12 20h40L32 31.5z' fill='%23E9782C'/%3E%3Cpath d='M16 36h10v16H16zM38 36h10v16H38z' fill='%23FEFFE6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<script>{const r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('motion');let s=0;try{s=sessionStorage.getItem('ozgI')}catch(_){}if(!s)r.classList.add('first')}}</script>
+<style>
+/*
+VOICE   a coach · short and direct · driven not aggressive · precise not cold
+IDEA    the Zone Path · the 30° channel cut through G and Y is the window and every scene change
+PICTURE a teal wall cut open at 30° onto the swing · noise cut away by the same line until one quiet sentence is left
+COLOUR  Deep Teal leads · Charcoal and Off-White carry · Orange only for direction and the one action on screen
+TYPE    Barlow Condensed ExtraBold for signs and headlines · Montserrat 500 for reading · square corners everywhere
+*/
+:root{--teal:#1F696A;--orange:#E9782C;--char:#434345;--off:#FEFFE6;--grey:#697986;--tint:#B7E0C0;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}.lenis-stopped{overflow:hidden}
+html:not(.motion){scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--char);color:var(--off);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}button,input{font:inherit;color:inherit}
+.disp{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--off);color:var(--char);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--tint);outline-offset:3px}
+.light :focus-visible{outline-color:var(--teal)}
+.wrap{width:min(1240px,100% - 2*max(5vw,20px));margin-inline:auto}
+.pat{background-image:url(media/pattern-off.svg);background-size:1280px auto}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.w>span{display:inline-block}
+.still *{animation-play-state:paused!important}
+
+/* buttons · square · one corner cut at 30° */
+.btn{--c:12px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px;text-decoration:none;border:0;cursor:pointer;
+font:800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;
+clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)*1.732) 100%,0 100%);
+transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s,--c .2s}
+.btn svg{width:20px;height:14px;transition:transform .2s var(--ease)}
+.btn:active{transform:translate(2px,1.15px);transition-duration:.08s}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--char)}
+@media (hover:hover) and (pointer:fine){.btn:hover svg{transform:translateX(4px)}.btn:hover{--c:18px}}
+.btn-o{background:var(--orange);color:var(--char)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;clip-path:none}
+.btn-line:focus-visible{box-shadow:inset 0 0 0 4px currentColor}
+@property --c{syntax:'<length>';inherits:false;initial-value:12px}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:14px max(4vw,18px);color:var(--off);transition:color .2s,background-color .2s}
+.hd[data-tone=light]{color:var(--teal)}
+.hd.solid{background:rgba(67,67,69,.92)}
+.hd.solid[data-tone=light]{background:rgba(254,255,230,.94)}
+.first .hd{opacity:0}
+.hd-logo{width:86px;flex:none}.hd-logo svg{width:100%;height:auto}
+.hd-nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:14px}
+.hd-nav a{text-decoration:none;padding:8px 0;position:relative}
+.hd-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.hd-nav a:hover::after,.hd-nav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.hd-pause{background:none;border:0;font-size:13px;font-weight:600;opacity:.75;cursor:pointer;min-height:44px}
+.hd .btn{min-height:44px;font-size:18px;padding:0 18px;background:var(--off);color:var(--char)}
+.hd[data-tone=light] .btn{background:var(--teal);color:var(--off)}
+.hd-menu{display:none;background:none;border:0;min-height:44px;font-weight:700;cursor:pointer}
+@media (max-width:900px){.hd-nav,.hd-pause,.hd .btn{display:none}.hd-menu{display:block;margin-left:auto}
+ .hd.open{background:var(--char);color:var(--off);flex-wrap:wrap;transition:none}
+ .hd.open .hd-nav{display:flex;flex-direction:column;width:100%;gap:2px;font:800 34px/1.1 "Barlow Condensed";text-transform:uppercase;padding:18px 0 8px}
+ .hd.open .hd-pause,.hd.open .btn{display:inline-flex}}
+
+/* progress · the marker travels down the path */
+.prog{position:fixed;right:max(1.6vw,14px);top:30vh;height:40vh;width:14px;z-index:40;pointer-events:none;color:var(--off)}
+.prog::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:currentColor;opacity:.25}
+.prog.light{color:var(--teal)}
+.prog svg{position:absolute;left:0;top:0;width:14px;transform:translateY(calc(var(--p,0)*(40vh - 8px)))}
+.first .prog{opacity:0}
+@media (max-width:900px){.prog{display:none}}
+
+/* hero · a teal wall cut open at 30° onto the swing */
+.hero{--px:1288px;--py:330px;--d:166px;--fs:clamp(72px,min(11vw,19vh),184px);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--teal)}
+.hero-film{position:absolute;inset:-12px}
+.hero-film video{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-rot,.hero-out{position:absolute;left:var(--px);top:var(--py);width:0;height:0;transform:rotate(30deg)}
+.hero-out{left:50%;top:50%;z-index:6;pointer-events:none}
+.hv,.hero-out i{position:absolute;left:-300vmax;width:600vmax;height:300vmax;display:block}
+.hv{background:var(--teal);opacity:.9}
+.hv.a,.hero-out i{bottom:0}.hv.b{top:0}
+.hv.a{transform:translateY(calc(-1*var(--d)))}.hv.b{transform:translateY(var(--d))}
+.hero-out i{background:var(--char);transform:translateY(-300vmax)}
+.first .hv{background:var(--char);opacity:1;transform:none}
+.hero-copy{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(20px,3vh,32px);padding:0 max(4vw,18px) clamp(40px,8vh,96px)}
+.hero-copy a{pointer-events:auto}
+.hero h1{font-size:var(--fs);max-width:4.6em;color:var(--off)}
+.hero-side{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.hero-side p{font-weight:600;font-size:18px;line-height:1.45;max-width:30ch}
+.cue{position:absolute;z-index:3;left:var(--cx,calc(var(--px) - 340px));top:calc(var(--py) + 190px);font:800 64px/.9 "Barlow Condensed";text-transform:uppercase;letter-spacing:.01em;pointer-events:none}
+.cue small{display:block;font:600 14px/1.3 Montserrat;text-transform:none;letter-spacing:0;margin-top:8px;opacity:.92}
+.cue b{display:inline-block;font-weight:800}
+.hero-mark{position:absolute;z-index:3;left:calc(var(--px) - 131px);top:calc(var(--py) - 212px);width:62px;height:18px}
+.hero-logo{position:fixed;left:50%;top:50%;width:min(46vw,400px);transform:translate(-50%,-50%);z-index:7;display:none;overflow:visible}
+.first .hero-logo{display:block}
+.first .hero-copy,.first .cue,.first .hero-mark{opacity:0}
+@media (max-width:760px){
+ .hero{--px:252px;--py:250px;--d:156px;--fs:19.5vw}
+ .hero-film video{object-position:91.5% 50%}
+ .hero-copy{padding:0 18px 24px;gap:14px}
+ .hero-side{display:grid;gap:14px}
+ .hero-side p{font-size:15px}
+ .hero-side .btn{justify-content:space-between}
+ .cue{left:18px;top:calc(var(--py) + 170px);font-size:40px}
+ .cue small{font-size:13px;margin-top:4px}
+ .hero-mark{left:calc(var(--px) + 42px);top:calc(var(--py) - 192px);width:40px;height:12px}}
+
+/* idea · a 30° cut sweeps the noise away */
+.idea{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--teal)}
+.motion .idea{background:var(--char)}
+.noise,.sweep,.idea-fill{display:none}
+.motion .noise{display:block;position:absolute;inset:0}
+.nz{position:absolute;white-space:nowrap;color:var(--grey);font-weight:600;line-height:1}
+.nz.b{font:700 40px/1 "Barlow Condensed";text-transform:uppercase;color:rgba(254,255,230,.5)}
+.nz.chip{font-size:13px;color:var(--off);background:rgba(105,121,134,.35);padding:9px 14px;font-weight:500}
+.motion .sweep{display:block;position:absolute;left:50%;top:50%;width:260vmax;height:2px;margin:-1px 0 0 -130vmax;background:var(--off);z-index:2}
+.sweep svg{position:absolute;left:50%;top:-9px;width:22px;transform:translateX(-50%) rotate(-30deg)}
+.motion .idea-fill{display:block;position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-260vmax 0 0 -130vmax;transform-origin:50% 100%;background:var(--teal)}
+.idea-txt{position:absolute;inset:0;display:grid;align-content:center;gap:28px;padding:0 max(6vw,20px);z-index:3}
+.idea-txt h2{font-size:clamp(46px,6.4vw,108px);max-width:14ch}
+.idea-txt p{max-width:520px;font-size:clamp(16px,1.3vw,19px)}
+
+/* section heads */
+.light{background:var(--off);color:var(--char)}
+.sec-h{display:grid;gap:16px;margin-bottom:clamp(44px,7vh,80px)}
+.sec-h h2{font-size:clamp(48px,7vw,116px);color:var(--teal)}
+.sec-h p{font-size:clamp(17px,1.4vw,21px);font-weight:600;max-width:34ch}
+
+/* method · four blocks on one baseline · the line climbs */
+.method{padding:clamp(96px,13vh,140px) 0 clamp(80px,12vh,140px)}
+.stair{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2vw;align-items:end;height:540px}
+.step{position:relative;height:var(--h);background:var(--teal);color:var(--off);padding:24px 22px;display:grid;gap:10px;align-content:start}
+.step:nth-child(1){--h:44%}.step:nth-child(2){--h:60%}.step:nth-child(3){--h:76%}.step:nth-child(4){--h:92%}
+.step svg.ic{width:48px;height:48px;color:var(--tint)}
+.step h3{font:800 clamp(26px,2.3vw,34px)/.95 "Barlow Condensed";text-transform:uppercase}
+.step p{font-size:15px;line-height:1.5}
+.stair-line{position:absolute;inset:0;pointer-events:none;overflow:visible;display:none}
+.motion .stair-line{display:block}
+@media (max-width:900px){.stair{grid-template-columns:1fr;height:auto;gap:10px}.step{height:auto}
+ .step:nth-child(1){width:70%}.step:nth-child(2){width:80%}.step:nth-child(3){width:90%}.step:nth-child(4){width:100%}.stair-line{display:none!important}}
+@media (max-width:520px){.step:nth-child(n){width:100%}.step:nth-child(1){margin-right:18%}.step:nth-child(2){margin-right:12%}.step:nth-child(3){margin-right:6%}}
+
+/* floor · wayfinding */
+.floor{position:relative;background:var(--teal);overflow:hidden}
+.floor-track{display:flex;width:max-content;height:100vh;height:100svh;min-height:600px}
+.zone,.f-intro{position:relative;width:min(84vw,1280px);height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4vw;align-items:center;padding:96px 4vw 72px}
+.f-intro{width:min(62vw,880px);grid-template-columns:1fr}
+.f-intro h2{font-size:clamp(56px,8vw,140px)}
+.f-intro p{font-size:clamp(17px,1.4vw,21px);max-width:30ch;margin-top:22px}
+.sign{display:grid;gap:22px;align-content:center}
+.sign svg.ic{width:72px;height:72px;color:var(--tint)}
+.sign h3{font-size:clamp(64px,8.4vw,150px);display:flex;align-items:flex-end;gap:2vw;flex-wrap:wrap}
+.sign h3 .arr{width:clamp(56px,6vw,104px);flex:none;margin-bottom:.08em}
+.sign p{font-size:clamp(17px,1.3vw,20px);font-weight:600;color:var(--tint)}
+.frame{position:relative;height:min(72vh,680px);overflow:hidden;background:var(--teal);
+clip-path:polygon(0 0,100% 0,100% 100%,calc(13vh*1.732) 100%,0 calc(100% - 13vh))}
+.frame>video,.frame>img{position:absolute;top:0;left:-64px;width:calc(100% + 128px);height:100%;object-fit:cover}
+.frame.port{width:min(100%,52vh);justify-self:end}
+.wipe{position:absolute;inset:-70%;transform:rotate(30deg);pointer-events:none;z-index:2;display:none}
+.motion .wipe{display:block}
+.wipe i{position:absolute;inset:0;background:var(--teal);display:block}
+.f-dir{position:absolute;left:4vw;bottom:24px;display:flex;gap:22px;z-index:3;font-weight:600;font-size:13px}
+.f-dir b{font-weight:600;opacity:.55;padding-top:8px;border-top:3px solid transparent;transition:opacity .25s,border-color .25s}
+.f-dir b.on{opacity:1;border-color:var(--off)}
+.f-nav{display:none}
+@media (max-width:900px){.motion .floor-track{overflow-x:auto}}
+.floor-native .floor-track{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;height:auto;min-height:0;scrollbar-width:none}
+.floor-native .floor-track::-webkit-scrollbar{display:none}
+.floor-native .zone,.floor-native .f-intro{scroll-snap-align:start;flex:none;width:min(88vw,720px);grid-template-columns:1fr;gap:22px;padding:156px 6vw 40px;align-content:start;height:auto}
+.floor-native .f-intro{align-content:center}
+.floor-native .frame,.floor-native .frame.port{height:min(44vh,460px);width:100%;justify-self:stretch}
+.floor-native .f-dir{display:none}
+.floor-native .wipe{display:none}
+.floor-native .f-nav{display:flex;gap:10px;position:absolute;right:6vw;top:88px;z-index:4}
+.floor-native .sign h3{font-size:clamp(48px,13vw,72px)}
+.floor-native .sign{gap:14px}.floor-native .sign svg.ic{width:56px;height:56px}
+.f-nav button{width:52px;height:52px;background:transparent;border:2px solid var(--off);cursor:pointer;display:grid;place-items:center}
+.f-nav svg{width:22px}
+
+/* members · a sign directory */
+.members{padding:clamp(96px,13vh,150px) 0}
+.dir{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;align-items:start}
+.tabs{display:grid;border-top:2px solid var(--teal)}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:0 20px;background:none;border:0;border-bottom:2px solid var(--teal);
+font:800 clamp(34px,3.2vw,46px)/1 "Barlow Condensed";text-transform:uppercase;color:var(--teal);cursor:pointer;text-align:left;transition:background-color .25s,color .25s}
+.tab svg{width:44px;height:31px;flex:none;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .3s var(--ease)}
+.tab[aria-selected=true]{background:var(--teal);color:var(--off)}
+.tab[aria-selected=true] svg{opacity:1;transform:none}
+@media (hover:hover){.tab:not([aria-selected=true]):hover{background:rgba(31,105,106,.08)}}
+.mpanel{display:grid;gap:10px;padding:24px 20px 0}
+.mpanel h4{font:800 30px/1 "Barlow Condensed";text-transform:uppercase;color:var(--teal)}
+.mpanel p{font-weight:600;max-width:36ch}
+.mmedia{position:relative;aspect-ratio:4/5;max-height:76vh;overflow:hidden;background:var(--teal);margin-left:auto;width:100%}
+.mmedia>img,.mmedia>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.mmedia>.on{opacity:1}
+.mmedia::after{content:"";position:absolute;right:0;bottom:0;width:72px;height:41.6px;background:var(--off);clip-path:polygon(100% 0,100% 100%,0 100%);z-index:3}
+.mmedia .wipe i{background:var(--teal)}
+@media (max-width:900px){.dir{grid-template-columns:1fr}.mmedia{aspect-ratio:4/3.4;order:-1}.tab{min-height:72px}}
+
+/* voice bands */
+.bands{position:relative;height:min(76vh,700px);min-height:440px;overflow:hidden;background:var(--char)}
+.band{position:absolute;left:50%;top:50%;width:300vw;margin-left:-150vw;transform:rotate(30deg);white-space:nowrap}
+.band div{display:inline-block;will-change:transform}
+.band span{display:inline-block;font:800 clamp(44px,6vw,96px)/1 "Barlow Condensed";text-transform:uppercase;padding:.16em 0}
+.b1{top:calc(50% - 7vw);background:var(--teal);color:var(--off)}
+.b2{top:calc(50% + 4.5vw);background:var(--off);color:var(--char)}
+.b2 span{font-size:clamp(30px,3.6vw,58px)}
+@media (max-width:760px){.b1{top:calc(50% - 16vw)}.b2{top:calc(50% + 8vw)}}
+
+/* part of o’zone · a directory sign on the path wall */
+.fam{background:var(--tint);color:var(--char);padding:clamp(90px,13vh,150px) 0}
+.fam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6vw;align-items:center}
+.fam h2{font-size:clamp(48px,6.4vw,104px);color:var(--teal)}
+.fam .tag{font-weight:600;font-size:clamp(20px,1.8vw,26px);margin:22px 0 14px}
+.fam p{max-width:44ch}
+.wallsign{position:relative;aspect-ratio:4/5;max-height:78vh;background:url(media/wall.webp) center/cover;display:grid;align-items:center;padding:0 9%}
+.board{background:var(--teal);color:var(--off);box-shadow:0 24px 60px rgba(30,40,40,.35)}
+.board a,.board div{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:84px;padding:0 24px;text-decoration:none;font:800 clamp(28px,2.6vw,40px)/1 "Barlow Condensed";text-transform:uppercase}
+.board a{border-bottom:2px solid rgba(254,255,230,.25)}
+.board a svg{width:40px;height:28px;flex:none;color:var(--off)}
+.board a:hover svg{transform:translateX(4px)}
+.board small{font:600 13px/1.2 Montserrat;text-transform:none;display:flex;align-items:center;gap:10px}
+.board small svg{width:30px;height:9px}
+@media (max-width:900px){.fam .wrap{grid-template-columns:1fr}.wallsign{aspect-ratio:4/3.6}}
+
+/* join */
+.join{position:relative;background:var(--char);padding:clamp(96px,13vh,150px) 0}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:5vw;align-items:start}
+.join h2{font-size:clamp(52px,7vw,120px)}
+.join .lead{margin:22px 0 32px;max-width:40ch}
+.join .frame{height:min(54vh,520px)}
+.join .wipe i{background:var(--char)}
+.fx{position:relative}
+form{display:grid;gap:22px;border-left:4px solid var(--teal);padding:4px 0 4px clamp(18px,2.4vw,36px)}
+.fld{display:grid;gap:8px}
+.fld label,.grp legend{font-weight:700;font-size:14px}
+.fld input{height:54px;padding:0 16px;font-size:16px;background:var(--off);color:var(--char);border:3px solid transparent;border-radius:0}
+.fld input:focus{outline:none;border-color:var(--tint)}
+.fld input[aria-invalid=true]{border-color:var(--grey)}
+.grp{border:0;display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 2px rgba(254,255,230,.45);transition:background-color .2s,color .2s}
+.chips input:checked+span{background:var(--off);color:var(--teal);box-shadow:inset 0 0 0 2px var(--off)}
+.chips input:focus-visible+span{outline:3px solid var(--tint);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.err{font-size:14px;font-weight:700;min-height:1.4em;padding-left:12px;border-left:4px solid transparent}
+.err:not(:empty){border-color:var(--tint)}
+.pv{font-size:13px;opacity:.8}
+.sent{display:none;gap:14px;padding:clamp(24px,3vw,40px);background:var(--teal)}
+.sent h3{font-size:clamp(44px,4.4vw,72px)}
+.join.done form{display:none}.join.done .sent{display:grid}
+.sentwipe{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+@media (max-width:900px){.join .wrap{grid-template-columns:1fr}.join .frame{height:42vh}}
+
+/* footer */
+.ft{background:var(--teal);padding:clamp(72px,10vh,120px) 0 36px}
+.ft-logo{width:min(560px,80vw);color:var(--off);overflow:visible}
+.ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 48px;margin-top:56px;padding-top:28px;border-top:2px solid rgba(254,255,230,.2)}
+.ft h2{font-size:clamp(40px,4.6vw,72px);margin-top:28px}
+.ft nav{display:grid;gap:6px;font-weight:600}
+.ft nav a{text-decoration:none;min-height:32px}.ft nav a:hover{text-decoration:underline}
+.ft small{display:block;margin-top:40px;font-size:13px;opacity:.8;max-width:70ch}
+
+/* jump between far sections · a path wipe */
+.jump{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;display:none}
+.jump i{position:absolute;inset:-70%;transform:rotate(30deg)}
+.jump i b{position:absolute;inset:0;background:var(--teal);transform:translateY(-102%)}
+.motion .jump{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 1388 968"><path fill="currentColor" d="M76.14 143.0142857142857Q59.622857142857136 143.0142857142857 45.72428571428571 137.5757142857143Q31.825714285714284 132.13714285714286 21.552857142857142 122.36785714285715Q11.28 112.59857142857143 5.64 99.405Q0.0 86.21142857142857 0.0 70.5Q0.0 54.78857142857143 5.64 41.595Q11.28 28.401428571428568 21.552857142857142 18.632142857142853Q31.825714285714284 8.862857142857138 45.72428571428571 3.424285714285716Q59.622857142857136 -2.0142857142857054 75.93857142857144 -2.0142857142857054Q92.4557142857143 -2.0142857142857054 106.25357142857143 3.424285714285716Q120.05142857142857 8.862857142857138 130.32428571428574 18.632142857142853Q140.59714285714287 28.401428571428568 146.23714285714289 41.595Q151.87714285714287 54.78857142857143 151.87714285714287 70.5Q151.87714285714287 86.21142857142857 146.23714285714289 99.50571428571428Q140.59714285714287 112.8 130.32428571428574 122.46857142857144Q120.05142857142857 132.13714285714286 106.25357142857143 137.5757142857143Q92.4557142857143 143.0142857142857 76.14 143.0142857142857ZM75.93857142857144 120.05142857142857Q86.61428571428571 120.05142857142857 95.67857142857143 116.42571428571429Q104.74285714285715 112.8 111.39000000000001 106.05214285714285Q118.03714285714287 99.30428571428571 121.76357142857144 90.34071428571428Q125.49000000000001 81.37714285714286 125.49000000000001 70.5Q125.49000000000001 59.62285714285714 121.76357142857144 50.659285714285716Q118.03714285714287 41.69571428571429 111.39000000000001 34.947857142857146Q104.74285714285715 28.200000000000003 95.67857142857143 24.574285714285715Q86.61428571428571 20.948571428571427 75.93857142857144 20.948571428571427Q65.26285714285714 20.948571428571427 56.299285714285716 24.574285714285715Q47.33571428571428 28.200000000000003 40.58785714285714 34.947857142857146Q33.839999999999996 41.69571428571429 30.113571428571426 50.659285714285716Q26.387142857142855 59.62285714285714 26.387142857142855 70.5Q26.387142857142855 81.17571428571429 30.113571428571426 90.24000000000001Q33.839999999999996 99.30428571428571 40.48714285714286 106.05214285714285Q47.13428571428571 112.8 56.19857142857143 116.42571428571429Q65.26285714285714 120.05142857142857 75.93857142857144 120.05142857142857ZM180.03400000000002 52.572857142857146 188.09114285714287 21.55285714285715Q185.47257142857146 20.545714285714283 183.45828571428572 18.531428571428577Q178.62400000000002 14.099999999999994 178.62400000000002 6.647142857142853Q178.62400000000002 -0.8057142857142878 183.35757142857145 -5.337857142857146Q188.09114285714287 -9.870000000000005 194.9397142857143 -9.870000000000005Q201.9897142857143 -9.870000000000005 206.62257142857146 -5.237142857142857Q211.25542857142858 -0.6042857142857088 211.25542857142858 6.647142857142853Q211.25542857142858 8.862857142857138 210.95328571428573 11.179285714285712Q210.65114285714287 13.495714285714286 209.7447142857143 16.41642857142857Q208.83828571428575 19.33714285714285 206.824 23.97L196.3497142857143 52.572857142857146ZM236.99514285714287 141.0V123.47571428571429L319.9837142857143 22.15714285714286H238.40514285714286V0.0H354.62942857142855V17.52428571428571L271.64085714285716 118.84285714285714H357.24800000000005V141.0ZM456.7105714285714 143.0142857142857Q440.19342857142857 143.0142857142857 426.29485714285715 137.5757142857143Q412.39628571428574 132.13714285714286 402.1234285714286 122.36785714285715Q391.85057142857147 112.59857142857143 386.2105714285715 99.405Q380.57057142857144 86.21142857142857 380.57057142857144 70.5Q380.57057142857144 54.78857142857143 386.2105714285715 41.595Q391.85057142857147 28.401428571428568 402.1234285714286 18.632142857142853Q412.39628571428574 8.862857142857138 426.29485714285715 3.424285714285716Q440.19342857142857 -2.0142857142857054 456.5091428571429 -2.0142857142857054Q473.02628571428573 -2.0142857142857054 486.8241428571429 3.424285714285716Q500.622 8.862857142857138 510.8948571428572 18.632142857142853Q521.1677142857143 28.401428571428568 526.8077142857143 41.595Q532.4477142857143 54.78857142857143 532.4477142857143 70.5Q532.4477142857143 86.21142857142857 526.8077142857143 99.50571428571428Q521.1677142857143 112.8 510.8948571428572 122.46857142857144Q500.622 132.13714285714286 486.8241428571429 137.5757142857143Q473.02628571428573 143.0142857142857 456.7105714285714 143.0142857142857ZM456.5091428571429 120.05142857142857Q467.18485714285714 120.05142857142857 476.24914285714283 116.42571428571429Q485.3134285714286 112.8 491.9605714285715 106.05214285714285Q498.60771428571434 99.30428571428571 502.33414285714287 90.34071428571428Q506.06057142857145 81.37714285714286 506.06057142857145 70.5Q506.06057142857145 59.62285714285714 502.33414285714287 50.659285714285716Q498.60771428571434 41.69571428571429 491.9605714285715 34.947857142857146Q485.3134285714286 28.200000000000003 476.24914285714283 24.574285714285715Q467.18485714285714 20.948571428571427 456.5091428571429 20.948571428571427Q445.8334285714286 20.948571428571427 436.8698571428572 24.574285714285715Q427.90628571428573 28.200000000000003 421.15842857142854 34.947857142857146Q414.4105714285714 41.69571428571429 410.6841428571429 50.659285714285716Q406.9577142857143 59.62285714285714 406.9577142857143 70.5Q406.9577142857143 81.17571428571429 410.6841428571429 90.24000000000001Q414.4105714285714 99.30428571428571 421.05771428571427 106.05214285714285Q427.7048571428572 112.8 436.7691428571429 116.42571428571429Q445.8334285714286 120.05142857142857 456.5091428571429 120.05142857142857ZM569.6688571428572 141.0V0.0H591.2217142857144L668.9731428571429 95.47714285714287V0.0H694.9574285714286V141.0H673.4045714285714L595.6531428571429 45.52285714285715V141.0ZM742.25 141.0V0.0H845.1800000000001V21.95571428571428H768.4357142857143V58.61571428571429H836.5185714285715V80.16857142857143H768.4357142857143V119.0442857142857H848.0V141.0Z"/><path fill="currentColor" d="M0.0,199.0L0.0,968.0L358.0,968.0L358.0,525.2L210.0,439.7L179.0,421.8L179.0,559.0L204.0,573.4L204.0,849.0L154.0,849.0L154.0,407.4L154.0,358.9L154.0,324.0L204.0,324.0L204.0,387.8L358.0,476.7L358.0,199.0ZM770.0,199.0L616.0,199.0L616.0,458.9L566.0,430.0L566.0,199.0L412.0,199.0L412.0,507.8L566.0,596.8L566.0,594.0L616.0,594.0L616.0,625.6L616.0,674.1L616.0,849.0L566.0,849.0L566.0,645.2L412.0,556.3L412.0,968.0L770.0,968.0ZM1238.4,199.0L1106.0,275.5L973.6,199.0L824.0,199.0L824.0,968.0L979.0,968.0L979.0,346.0L1029.0,346.0L1029.0,968.0L1183.0,968.0L1183.0,346.0L1233.0,346.0L1233.0,968.0L1388.0,968.0L1388.0,199.0Z"/><path fill="#E9782C" d="M982.0,175.0L1230.0,175.0L1106.0,246.6Z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 100 70"><path d="M0 26h58V0l42 35-42 35V44H0z"/></symbol>
+ <symbol id="chev" viewBox="0 0 248 72"><path d="M0 0h248L124 71.6z"/></symbol>
+</svg>
+
+<header class="hd" data-tone="dark">
+ <a class="hd-logo" href="#top" aria-label="O’ZONE GYM home"><svg viewBox="0 0 1388 968"><use href="#logo"/></svg></a>
+ <nav class="hd-nav" aria-label="Main">
+  <a href="#idea">Idea</a><a href="#method">Method</a><a href="#floor">Floor</a><a href="#members">Members</a><a href="#ozone">O’ZONE</a>
+ </nav>
+ <button class="hd-pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
+ <a class="btn" href="#join">Founding list</a>
+ <button class="hd-menu" type="button" aria-expanded="false">Menu</button>
+</header>
+<div class="prog" aria-hidden="true"><svg viewBox="0 0 248 72" fill="#E9782C"><use href="#chev"/></svg></div>
+<div class="jump" aria-hidden="true"><i><b></b></i></div>
+
+<main id="main">
+<section class="hero" id="top" data-tone="dark" aria-labelledby="hero-h">
+ <div class="hero-film"><video muted playsinline loop preload="auto" poster="media/hero.webp" data-src="media/hero.mp4" aria-hidden="true"></video></div>
+ <div class="hero-rot" aria-hidden="true"><i class="hv a"></i><i class="hv b"></i></div>
+ <svg class="hero-mark" viewBox="0 0 248 72" fill="#E9782C" aria-hidden="true"><use href="#chev"/></svg>
+ <p class="cue" aria-hidden="true"><b>Hinge</b><small>Push your hips back</small></p>
+ <div class="hero-copy">
+  <h1 class="disp" id="hero-h" data-split>Own your zone</h1>
+  <div class="hero-side">
+   <p>The performance gym inside the O’ZONE destination in Karachi · opening soon</p>
+   <a class="btn btn-o" href="#join">Join the founding list <svg viewBox="0 0 100 70" fill="currentColor"><use href="#arrow"/></svg></a>
+  </div>
+ </div>
+ <svg class="hero-logo" viewBox="0 0 1388 968" aria-hidden="true"><defs><clipPath id="iClip"><rect x="0" y="199" width="1388" height="769"/></clipPath><clipPath id="iShape"><path d="M0.0,199.0L0.0,968.0L358.0,968.0L358.0,525.2L210.0,439.7L179.0,421.8L179.0,559.0L204.0,573.4L204.0,849.0L154.0,849.0L154.0,407.4L154.0,358.9L154.0,324.0L204.0,324.0L204.0,387.8L358.0,476.7L358.0,199.0ZM770.0,199.0L616.0,199.0L616.0,458.9L566.0,430.0L566.0,199.0L412.0,199.0L412.0,507.8L566.0,596.8L566.0,594.0L616.0,594.0L616.0,625.6L616.0,674.1L616.0,849.0L566.0,849.0L566.0,645.2L412.0,556.3L412.0,968.0L770.0,968.0ZM1238.4,199.0L1106.0,275.5L973.6,199.0L824.0,199.0L824.0,968.0L979.0,968.0L979.0,346.0L1029.0,346.0L1029.0,968.0L1183.0,968.0L1183.0,346.0L1233.0,346.0L1233.0,968.0L1388.0,968.0L1388.0,199.0Z"/></clipPath></defs><path id="iWord" fill="#FEFFE6" d="M76.14 143.0142857142857Q59.622857142857136 143.0142857142857 45.72428571428571 137.5757142857143Q31.825714285714284 132.13714285714286 21.552857142857142 122.36785714285715Q11.28 112.59857142857143 5.64 99.405Q0.0 86.21142857142857 0.0 70.5Q0.0 54.78857142857143 5.64 41.595Q11.28 28.401428571428568 21.552857142857142 18.632142857142853Q31.825714285714284 8.862857142857138 45.72428571428571 3.424285714285716Q59.622857142857136 -2.0142857142857054 75.93857142857144 -2.0142857142857054Q92.4557142857143 -2.0142857142857054 106.25357142857143 3.424285714285716Q120.05142857142857 8.862857142857138 130.32428571428574 18.632142857142853Q140.59714285714287 28.401428571428568 146.23714285714289 41.595Q151.87714285714287 54.78857142857143 151.87714285714287 70.5Q151.87714285714287 86.21142857142857 146.23714285714289 99.50571428571428Q140.59714285714287 112.8 130.32428571428574 122.46857142857144Q120.05142857142857 132.13714285714286 106.25357142857143 137.5757142857143Q92.4557142857143 143.0142857142857 76.14 143.0142857142857ZM75.93857142857144 120.05142857142857Q86.61428571428571 120.05142857142857 95.67857142857143 116.42571428571429Q104.74285714285715 112.8 111.39000000000001 106.05214285714285Q118.03714285714287 99.30428571428571 121.76357142857144 90.34071428571428Q125.49000000000001 81.37714285714286 125.49000000000001 70.5Q125.49000000000001 59.62285714285714 121.76357142857144 50.659285714285716Q118.03714285714287 41.69571428571429 111.39000000000001 34.947857142857146Q104.74285714285715 28.200000000000003 95.67857142857143 24.574285714285715Q86.61428571428571 20.948571428571427 75.93857142857144 20.948571428571427Q65.26285714285714 20.948571428571427 56.299285714285716 24.574285714285715Q47.33571428571428 28.200000000000003 40.58785714285714 34.947857142857146Q33.839999999999996 41.69571428571429 30.113571428571426 50.659285714285716Q26.387142857142855 59.62285714285714 26.387142857142855 70.5Q26.387142857142855 81.17571428571429 30.113571428571426 90.24000000000001Q33.839999999999996 99.30428571428571 40.48714285714286 106.05214285714285Q47.13428571428571 112.8 56.19857142857143 116.42571428571429Q65.26285714285714 120.05142857142857 75.93857142857144 120.05142857142857ZM180.03400000000002 52.572857142857146 188.09114285714287 21.55285714285715Q185.47257142857146 20.545714285714283 183.45828571428572 18.531428571428577Q178.62400000000002 14.099999999999994 178.62400000000002 6.647142857142853Q178.62400000000002 -0.8057142857142878 183.35757142857145 -5.337857142857146Q188.09114285714287 -9.870000000000005 194.9397142857143 -9.870000000000005Q201.9897142857143 -9.870000000000005 206.62257142857146 -5.237142857142857Q211.25542857142858 -0.6042857142857088 211.25542857142858 6.647142857142853Q211.25542857142858 8.862857142857138 210.95328571428573 11.179285714285712Q210.65114285714287 13.495714285714286 209.7447142857143 16.41642857142857Q208.83828571428575 19.33714285714285 206.824 23.97L196.3497142857143 52.572857142857146ZM236.99514285714287 141.0V123.47571428571429L319.9837142857143 22.15714285714286H238.40514285714286V0.0H354.62942857142855V17.52428571428571L271.64085714285716 118.84285714285714H357.24800000000005V141.0ZM456.7105714285714 143.0142857142857Q440.19342857142857 143.0142857142857 426.29485714285715 137.5757142857143Q412.39628571428574 132.13714285714286 402.1234285714286 122.36785714285715Q391.85057142857147 112.59857142857143 386.2105714285715 99.405Q380.57057142857144 86.21142857142857 380.57057142857144 70.5Q380.57057142857144 54.78857142857143 386.2105714285715 41.595Q391.85057142857147 28.401428571428568 402.1234285714286 18.632142857142853Q412.39628571428574 8.862857142857138 426.29485714285715 3.424285714285716Q440.19342857142857 -2.0142857142857054 456.5091428571429 -2.0142857142857054Q473.02628571428573 -2.0142857142857054 486.8241428571429 3.424285714285716Q500.622 8.862857142857138 510.8948571428572 18.632142857142853Q521.1677142857143 28.401428571428568 526.8077142857143 41.595Q532.4477142857143 54.78857142857143 532.4477142857143 70.5Q532.4477142857143 86.21142857142857 526.8077142857143 99.50571428571428Q521.1677142857143 112.8 510.8948571428572 122.46857142857144Q500.622 132.13714285714286 486.8241428571429 137.5757142857143Q473.02628571428573 143.0142857142857 456.7105714285714 143.0142857142857ZM456.5091428571429 120.05142857142857Q467.18485714285714 120.05142857142857 476.24914285714283 116.42571428571429Q485.3134285714286 112.8 491.9605714285715 106.05214285714285Q498.60771428571434 99.30428571428571 502.33414285714287 90.34071428571428Q506.06057142857145 81.37714285714286 506.06057142857145 70.5Q506.06057142857145 59.62285714285714 502.33414285714287 50.659285714285716Q498.60771428571434 41.69571428571429 491.9605714285715 34.947857142857146Q485.3134285714286 28.200000000000003 476.24914285714283 24.574285714285715Q467.18485714285714 20.948571428571427 456.5091428571429 20.948571428571427Q445.8334285714286 20.948571428571427 436.8698571428572 24.574285714285715Q427.90628571428573 28.200000000000003 421.15842857142854 34.947857142857146Q414.4105714285714 41.69571428571429 410.6841428571429 50.659285714285716Q406.9577142857143 59.62285714285714 406.9577142857143 70.5Q406.9577142857143 81.17571428571429 410.6841428571429 90.24000000000001Q414.4105714285714 99.30428571428571 421.05771428571427 106.05214285714285Q427.7048571428572 112.8 436.7691428571429 116.42571428571429Q445.8334285714286 120.05142857142857 456.5091428571429 120.05142857142857ZM569.6688571428572 141.0V0.0H591.2217142857144L668.9731428571429 95.47714285714287V0.0H694.9574285714286V141.0H673.4045714285714L595.6531428571429 45.52285714285715V141.0ZM742.25 141.0V0.0H845.1800000000001V21.95571428571428H768.4357142857143V58.61571428571429H836.5185714285715V80.16857142857143H768.4357142857143V119.0442857142857H848.0V141.0Z"/><g clip-path="url(#iClip)"><g id="iB" fill="#FEFFE6"><path d="M0.0,199.0L0.0,968.0L358.0,968.0L358.0,525.2L210.0,439.7L179.0,421.8L179.0,559.0L204.0,573.4L204.0,849.0L154.0,849.0L154.0,407.4L154.0,358.9L154.0,324.0L204.0,324.0L204.0,387.8L358.0,476.7L358.0,199.0Z"/><path d="M770.0,199.0L616.0,199.0L616.0,458.9L566.0,430.0L566.0,199.0L412.0,199.0L412.0,507.8L566.0,596.8L566.0,594.0L616.0,594.0L616.0,625.6L616.0,674.1L616.0,849.0L566.0,849.0L566.0,645.2L412.0,556.3L412.0,968.0L770.0,968.0Z"/><path d="M1238.4,199.0L1106.0,275.5L973.6,199.0L824.0,199.0L824.0,968.0L979.0,968.0L979.0,346.0L1029.0,346.0L1029.0,968.0L1183.0,968.0L1183.0,346.0L1233.0,346.0L1233.0,968.0L1388.0,968.0L1388.0,199.0Z"/></g></g><g clip-path="url(#iShape)"><path id="iCut" fill="#B7E0C0" d="M-200,-115.5L1600,923.7L1600,1063.7L-200,24.5Z"/></g><path id="iChev" fill="#E9782C" d="M982.0,175.0L1230.0,175.0L1106.0,246.6Z"/></svg>
+ <div class="hero-out" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="idea" id="idea" data-tone="dark" aria-labelledby="idea-h">
+ <div class="idea-fill" aria-hidden="true"></div>
+ <div class="noise" aria-hidden="true"></div>
+ <div class="sweep" aria-hidden="true"><svg viewBox="0 0 248 72" fill="#E9782C"><use href="#chev"/></svg></div>
+ <div class="idea-txt">
+  <h2 class="disp" id="idea-h" data-split>The zone is the moment training goes quiet and focus takes over</h2>
+  <p class="idea-p">Outside there is noise · guesswork · a crowded floor and a phone that never stops · O’ZONE GYM exists to get every member into the zone and to move them forward</p>
+ </div>
+</section>
+
+<section class="method light" id="method" data-tone="light" aria-labelledby="method-h">
+ <div class="wrap">
+  <div class="sec-h"><h2 class="disp" id="method-h" data-split>Train with intent</h2><p data-reveal>Every session has a plan · every member has a direction</p></div>
+  <div class="stair">
+   <article class="step"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M24 42C24 35 16 32 16 23A16 16 0 0 1 48 23C48 32 40 35 40 42Z"/><path d="M26 50H38M28 57H36"/></g></svg><h3>Start where you are</h3><p>Movement · goals · training history</p></article>
+   <article class="step"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M10 14H54V54H10Z"/><path d="M10 26H54M22 8V18M42 8V18M22 35H31V44H22Z"/></g></svg><h3>A plan for you</h3><p>Programming built around your goal · never a random workout</p></article>
+   <article class="step"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><circle cx="38" cy="39" r="14"/><path d="M8 25H38M8 25V35H24M38 25V13H52"/></g></svg><h3>Technique first</h3><p>Exact cues · warm delivery · a coach in your corner</p></article>
+   <article class="step"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 54H56M12 46L26 32L36 40L52 24"/><path d="M43 24H52V33"/></g></svg><h3>Progress you can see</h3><p>Week by week · the next step is always clear</p></article>
+   <svg class="stair-line" aria-hidden="true"></svg>
+  </div>
+ </div>
+</section>
+
+<section class="floor pat" id="floor" data-tone="dark" aria-labelledby="floor-h">
+ <div class="floor-track" role="region" tabindex="0" aria-label="Zones of the gym">
+  <div class="f-intro"><div><h2 class="disp" id="floor-h" data-split>Built for focus</h2><p data-reveal>Clear zones · room to move · signs that tell you where to go and nothing in your way</p></div></div>
+  <article class="zone"><div class="sign"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 24V40M15 17V47M49 17V47M56 24V40M15 32H49"/></g></svg><h3 class="disp">Strength zone<svg class="arr" viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Lift with intent</p></div>
+   <div class="frame"><video muted playsinline loop preload="none" poster="media/strength.webp" data-src="media/strength.mp4" aria-hidden="true"></video><div class="wipe"><i></i></div></div></article>
+  <article class="zone"><div class="sign"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M32 53L12 33A11 11 0 0 1 32 17A11 11 0 0 1 52 33Z"/><path d="M17 34H25L29 27L35 41L39 34H47"/></g></svg><h3 class="disp">Cardio zone<svg class="arr" viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Build the engine · the sprint moves with you</p></div>
+   <div class="frame"><video muted playsinline loop preload="none" poster="media/cardio.webp" data-src="media/cardio.mp4" data-scrub aria-hidden="true"></video><div class="wipe"><i></i></div></div></article>
+  <article class="zone"><div class="sign"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><circle cx="19" cy="40" r="10"/><path d="M19 30H55V50H19"/><path d="M19 36V44"/></g></svg><h3 class="disp">Studio<svg class="arr" viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Move as one</p></div>
+   <div class="frame port"><video muted playsinline loop preload="none" poster="media/studio.webp" data-src="media/studio.mp4" aria-hidden="true"></video><div class="wipe"><i></i></div></div></article>
+  <article class="zone"><div class="sign"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M11 10H53V54H11Z"/><path d="M32 10V54M17 20H26M38 20H47M27 33V40M37 33V40"/></g></svg><h3 class="disp">Lockers<svg class="arr" viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Arrive · change · zone in</p></div>
+   <div class="frame port"><img src="media/lockers.webp" alt="Quiet locker room with a bench and teal lockers" loading="lazy"><div class="wipe"><i></i></div></div></article>
+ </div>
+ <div class="f-dir" aria-hidden="true"><b>Floor</b><b>Strength zone</b><b>Cardio zone</b><b>Studio</b><b>Lockers</b></div>
+ <div class="f-nav"><button type="button" aria-label="Previous zone" data-dir="-1"><svg viewBox="0 0 100 70" fill="#FEFFE6" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><button type="button" aria-label="Next zone" data-dir="1"><svg viewBox="0 0 100 70" fill="#FEFFE6"><use href="#arrow"/></svg></button></div>
+</section>
+
+<section class="members light" id="members" data-tone="light" aria-labelledby="mem-h">
+ <div class="wrap">
+  <div class="sec-h"><h2 class="disp" id="mem-h" data-split>Built for every level</h2><p data-reveal>Premium standards that every level can join</p></div>
+  <div class="dir">
+   <div>
+    <div class="tabs" role="tablist" aria-label="Members we design for">
+     <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="mp" data-i="0">The Professional<svg viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="mp" tabindex="-1" data-i="1">The Performer<svg viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="mp" tabindex="-1" data-i="2">The Returner<svg viewBox="0 0 100 70" fill="#E9782C" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="mpanel" id="mp" role="tabpanel" aria-labelledby="t0" aria-live="polite"><h4>No wasted time</h4><p>Trains before or after work · efficient sessions with a clear plan</p></div>
+   </div>
+   <div class="mmedia">
+    <img class="on" src="media/pro.webp" alt="A member walks into the gym at dusk after work" loading="lazy">
+    <img src="media/performer.webp" alt="A coach cues a member through a goblet squat" loading="lazy">
+    <video muted playsinline loop preload="none" poster="media/returner.webp" data-src="media/returner.mp4" aria-label="A member rests after training with a towel and water"></video>
+    <div class="wipe"><i></i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bands" data-tone="dark" aria-label="How we coach">
+ <div class="band b1"><div><span>Zone in&nbsp;·&nbsp;</span><span>Progress not perfection&nbsp;·&nbsp;</span><span>Find your edge&nbsp;·&nbsp;</span><span>Train with intent&nbsp;·&nbsp;</span><span>Performance starts here&nbsp;·&nbsp;</span><span>Own your zone&nbsp;·&nbsp;</span><span>Zone in&nbsp;·&nbsp;</span><span>Progress not perfection&nbsp;·&nbsp;</span><span>Find your edge&nbsp;·&nbsp;</span><span>Train with intent&nbsp;·&nbsp;</span><span>Performance starts here&nbsp;·&nbsp;</span><span>Own your zone&nbsp;·&nbsp;</span><span>Zone in&nbsp;·&nbsp;</span><span>Progress not perfection&nbsp;·&nbsp;</span><span>Find your edge&nbsp;·&nbsp;</span><span>Train with intent&nbsp;·&nbsp;</span><span>Performance starts here&nbsp;·&nbsp;</span><span>Own your zone&nbsp;·&nbsp;</span></div></div>
+ <div class="band b2"><div><span>Brace and breathe&nbsp;·&nbsp;</span><span>Hinge&nbsp;·&nbsp;</span><span>Drive the hips&nbsp;·&nbsp;</span><span>Own the last rep&nbsp;·&nbsp;</span><span>Slow is smooth&nbsp;·&nbsp;</span><span>Eyes up&nbsp;·&nbsp;</span><span>Brace and breathe&nbsp;·&nbsp;</span><span>Hinge&nbsp;·&nbsp;</span><span>Drive the hips&nbsp;·&nbsp;</span><span>Own the last rep&nbsp;·&nbsp;</span><span>Slow is smooth&nbsp;·&nbsp;</span><span>Eyes up&nbsp;·&nbsp;</span><span>Brace and breathe&nbsp;·&nbsp;</span><span>Hinge&nbsp;·&nbsp;</span><span>Drive the hips&nbsp;·&nbsp;</span><span>Own the last rep&nbsp;·&nbsp;</span><span>Slow is smooth&nbsp;·&nbsp;</span><span>Eyes up&nbsp;·&nbsp;</span><span>Brace and breathe&nbsp;·&nbsp;</span><span>Hinge&nbsp;·&nbsp;</span><span>Drive the hips&nbsp;·&nbsp;</span><span>Own the last rep&nbsp;·&nbsp;</span><span>Slow is smooth&nbsp;·&nbsp;</span><span>Eyes up&nbsp;·&nbsp;</span><span>Brace and breathe&nbsp;·&nbsp;</span><span>Hinge&nbsp;·&nbsp;</span><span>Drive the hips&nbsp;·&nbsp;</span><span>Own the last rep&nbsp;·&nbsp;</span><span>Slow is smooth&nbsp;·&nbsp;</span><span>Eyes up&nbsp;·&nbsp;</span></div></div>
+</section>
+
+<section class="fam" id="ozone" data-tone="light" aria-labelledby="fam-h">
+ <div class="wrap">
+  <div>
+   <h2 class="disp" id="fam-h" data-split>Part of O’ZONE</h2>
+   <p class="tag">All your circles, one zone</p>
+   <p>O’ZONE GYM is the performance home of the O’ZONE destination in Karachi · the same address for the rest of your circles and one zone for your training</p>
+  </div>
+  <div class="wallsign">
+   <nav class="board" aria-label="O’ZONE directory">
+    <a href="https://ozonearena.com" rel="noopener">O’ZONE ARENA<svg viewBox="0 0 100 70" fill="currentColor" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div>O’ZONE GYM<small><svg viewBox="0 0 248 72" fill="#E9782C" aria-hidden="true"><use href="#chev"/></svg>You are here</small></div>
+   </nav>
+  </div>
+ </div>
+</section>
+
+<section class="join" id="join" data-tone="dark" aria-labelledby="join-h">
+ <div class="wrap">
+  <div>
+   <h2 class="disp" id="join-h" data-split>Performance starts here</h2>
+   <p class="lead">O’ZONE GYM opens soon in Karachi · join the founding list and hear first when the doors open</p>
+   <div class="frame"><video muted playsinline loop preload="none" poster="media/chalk.webp" data-src="media/chalk.mp4" aria-hidden="true"></video><div class="wipe"><i></i></div></div>
+  </div>
+  <div class="fx">
+   <form novalidate aria-describedby="f-err">
+    <div class="fld"><label for="f-name">Full name</label><input id="f-name" name="fullname" autocomplete="name" required></div>
+    <div class="fld"><label for="f-tel">Mobile</label><input id="f-tel" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+92" required></div>
+    <div class="fld"><label for="f-mail">Email · optional</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+    <fieldset class="grp"><legend>Your goal</legend><div class="chips">
+     <label><input type="radio" name="goal" value="Build strength" checked><span>Build strength</span></label>
+     <label><input type="radio" name="goal" value="Get fitter"><span>Get fitter</span></label>
+     <label><input type="radio" name="goal" value="Train for performance"><span>Train for performance</span></label>
+     <label><input type="radio" name="goal" value="Get back into training"><span>Get back into training</span></label></div></fieldset>
+    <fieldset class="grp"><legend>Best time to train</legend><div class="chips">
+     <label><input type="radio" name="time" value="Early morning" checked><span>Early morning</span></label>
+     <label><input type="radio" name="time" value="Daytime"><span>Daytime</span></label>
+     <label><input type="radio" name="time" value="Evening"><span>Evening</span></label></div></fieldset>
+    <label class="consent"><input type="checkbox" name="consent" required><span>O’ZONE GYM may contact me about membership</span></label>
+    <p class="err" id="f-err" role="alert"></p>
+    <p class="pv">Preview build · nothing is sent yet</p>
+    <button class="btn btn-o" type="submit">Join the founding list <svg viewBox="0 0 100 70" fill="currentColor"><use href="#arrow"/></svg></button>
+   </form>
+   <div class="sent" tabindex="-1"><h3 class="disp" data-split>Saved in this preview</h3><p>When the list goes live the team will reach out before opening · keep training</p></div>
+   <div class="sentwipe" aria-hidden="true"><div class="wipe"><i></i></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ft pat" data-tone="dark">
+ <div class="wrap">
+  <svg class="ft-logo" viewBox="0 0 1388 968" role="img" aria-label="O’ZONE GYM"><path fill="currentColor" d="M76.14 143.0142857142857Q59.622857142857136 143.0142857142857 45.72428571428571 137.5757142857143Q31.825714285714284 132.13714285714286 21.552857142857142 122.36785714285715Q11.28 112.59857142857143 5.64 99.405Q0.0 86.21142857142857 0.0 70.5Q0.0 54.78857142857143 5.64 41.595Q11.28 28.401428571428568 21.552857142857142 18.632142857142853Q31.825714285714284 8.862857142857138 45.72428571428571 3.424285714285716Q59.622857142857136 -2.0142857142857054 75.93857142857144 -2.0142857142857054Q92.4557142857143 -2.0142857142857054 106.25357142857143 3.424285714285716Q120.05142857142857 8.862857142857138 130.32428571428574 18.632142857142853Q140.59714285714287 28.401428571428568 146.23714285714289 41.595Q151.87714285714287 54.78857142857143 151.87714285714287 70.5Q151.87714285714287 86.21142857142857 146.23714285714289 99.50571428571428Q140.59714285714287 112.8 130.32428571428574 122.46857142857144Q120.05142857142857 132.13714285714286 106.25357142857143 137.5757142857143Q92.4557142857143 143.0142857142857 76.14 143.0142857142857ZM75.93857142857144 120.05142857142857Q86.61428571428571 120.05142857142857 95.67857142857143 116.42571428571429Q104.74285714285715 112.8 111.39000000000001 106.05214285714285Q118.03714285714287 99.30428571428571 121.76357142857144 90.34071428571428Q125.49000000000001 81.37714285714286 125.49000000000001 70.5Q125.49000000000001 59.62285714285714 121.76357142857144 50.659285714285716Q118.03714285714287 41.69571428571429 111.39000000000001 34.947857142857146Q104.74285714285715 28.200000000000003 95.67857142857143 24.574285714285715Q86.61428571428571 20.948571428571427 75.93857142857144 20.948571428571427Q65.26285714285714 20.948571428571427 56.299285714285716 24.574285714285715Q47.33571428571428 28.200000000000003 40.58785714285714 34.947857142857146Q33.839999999999996 41.69571428571429 30.113571428571426 50.659285714285716Q26.387142857142855 59.62285714285714 26.387142857142855 70.5Q26.387142857142855 81.17571428571429 30.113571428571426 90.24000000000001Q33.839999999999996 99.30428571428571 40.48714285714286 106.05214285714285Q47.13428571428571 112.8 56.19857142857143 116.42571428571429Q65.26285714285714 120.05142857142857 75.93857142857144 120.05142857142857ZM180.03400000000002 52.572857142857146 188.09114285714287 21.55285714285715Q185.47257142857146 20.545714285714283 183.45828571428572 18.531428571428577Q178.62400000000002 14.099999999999994 178.62400000000002 6.647142857142853Q178.62400000000002 -0.8057142857142878 183.35757142857145 -5.337857142857146Q188.09114285714287 -9.870000000000005 194.9397142857143 -9.870000000000005Q201.9897142857143 -9.870000000000005 206.62257142857146 -5.237142857142857Q211.25542857142858 -0.6042857142857088 211.25542857142858 6.647142857142853Q211.25542857142858 8.862857142857138 210.95328571428573 11.179285714285712Q210.65114285714287 13.495714285714286 209.7447142857143 16.41642857142857Q208.83828571428575 19.33714285714285 206.824 23.97L196.3497142857143 52.572857142857146ZM236.99514285714287 141.0V123.47571428571429L319.9837142857143 22.15714285714286H238.40514285714286V0.0H354.62942857142855V17.52428571428571L271.64085714285716 118.84285714285714H357.24800000000005V141.0ZM456.7105714285714 143.0142857142857Q440.19342857142857 143.0142857142857 426.29485714285715 137.5757142857143Q412.39628571428574 132.13714285714286 402.1234285714286 122.36785714285715Q391.85057142857147 112.59857142857143 386.2105714285715 99.405Q380.57057142857144 86.21142857142857 380.57057142857144 70.5Q380.57057142857144 54.78857142857143 386.2105714285715 41.595Q391.85057142857147 28.401428571428568 402.1234285714286 18.632142857142853Q412.39628571428574 8.862857142857138 426.29485714285715 3.424285714285716Q440.19342857142857 -2.0142857142857054 456.5091428571429 -2.0142857142857054Q473.02628571428573 -2.0142857142857054 486.8241428571429 3.424285714285716Q500.622 8.862857142857138 510.8948571428572 18.632142857142853Q521.1677142857143 28.401428571428568 526.8077142857143 41.595Q532.4477142857143 54.78857142857143 532.4477142857143 70.5Q532.4477142857143 86.21142857142857 526.8077142857143 99.50571428571428Q521.1677142857143 112.8 510.8948571428572 122.46857142857144Q500.622 132.13714285714286 486.8241428571429 137.5757142857143Q473.02628571428573 143.0142857142857 456.7105714285714 143.0142857142857ZM456.5091428571429 120.05142857142857Q467.18485714285714 120.05142857142857 476.24914285714283 116.42571428571429Q485.3134285714286 112.8 491.9605714285715 106.05214285714285Q498.60771428571434 99.30428571428571 502.33414285714287 90.34071428571428Q506.06057142857145 81.37714285714286 506.06057142857145 70.5Q506.06057142857145 59.62285714285714 502.33414285714287 50.659285714285716Q498.60771428571434 41.69571428571429 491.9605714285715 34.947857142857146Q485.3134285714286 28.200000000000003 476.24914285714283 24.574285714285715Q467.18485714285714 20.948571428571427 456.5091428571429 20.948571428571427Q445.8334285714286 20.948571428571427 436.8698571428572 24.574285714285715Q427.90628571428573 28.200000000000003 421.15842857142854 34.947857142857146Q414.4105714285714 41.69571428571429 410.6841428571429 50.659285714285716Q406.9577142857143 59.62285714285714 406.9577142857143 70.5Q406.9577142857143 81.17571428571429 410.6841428571429 90.24000000000001Q414.4105714285714 99.30428571428571 421.05771428571427 106.05214285714285Q427.7048571428572 112.8 436.7691428571429 116.42571428571429Q445.8334285714286 120.05142857142857 456.5091428571429 120.05142857142857ZM569.6688571428572 141.0V0.0H591.2217142857144L668.9731428571429 95.47714285714287V0.0H694.9574285714286V141.0H673.4045714285714L595.6531428571429 45.52285714285715V141.0ZM742.25 141.0V0.0H845.1800000000001V21.95571428571428H768.4357142857143V58.61571428571429H836.5185714285715V80.16857142857143H768.4357142857143V119.0442857142857H848.0V141.0Z"/><path fill="currentColor" d="M0.0,199.0L0.0,968.0L358.0,968.0L358.0,525.2L210.0,439.7L179.0,421.8L179.0,559.0L204.0,573.4L204.0,849.0L154.0,849.0L154.0,407.4L154.0,358.9L154.0,324.0L204.0,324.0L204.0,387.8L358.0,476.7L358.0,199.0ZM770.0,199.0L616.0,199.0L616.0,458.9L566.0,430.0L566.0,199.0L412.0,199.0L412.0,507.8L566.0,596.8L566.0,594.0L616.0,594.0L616.0,625.6L616.0,674.1L616.0,849.0L566.0,849.0L566.0,645.2L412.0,556.3L412.0,968.0L770.0,968.0ZM1238.4,199.0L1106.0,275.5L973.6,199.0L824.0,199.0L824.0,968.0L979.0,968.0L979.0,346.0L1029.0,346.0L1029.0,968.0L1183.0,968.0L1183.0,346.0L1233.0,346.0L1233.0,968.0L1388.0,968.0L1388.0,199.0Z"/><path id="fChev" fill="#E9782C" d="M982.0,175.0L1230.0,175.0L1106.0,246.6Z"/></svg>
+  <h2 class="disp">Own your zone</h2>
+  <div class="ft-row">
+   <nav aria-label="Footer"><a href="#idea">The idea</a><a href="#method">Method</a><a href="#floor">The floor</a><a href="#members">Members</a><a href="#join">Founding list</a></nav>
+   <nav aria-label="O’ZONE"><a href="https://ozonearena.com" rel="noopener">O’ZONE ARENA</a><span>Instagram · coming soon</span></nav>
+   <div><p>Opening soon · Karachi</p></div>
+  </div>
+  <small>© 2026 O’ZONE GYM · concept preview · photography and film are AI direction renders until the real shoot · zone names follow the final floor plan</small>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap,ST=window.ScrollTrigger;
+const motion=!!(G&&ST)&&!RM;
+if(!motion)root.classList.remove('motion','first');else G.registerPlugin(ST);
+const hd=$('.hd'),prog=$('.prog'),hero=$('.hero');
+const floor=$('.floor');floor.classList.toggle('floor-native',!motion||innerWidth<=900);
+
+/* words */
+$$('[data-split]').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${w}</span></span> `).join('')});
+
+/* video · lazy · on screen only · pause control */
+let paused=RM;
+const vids=$$('video[data-src]');
+const scrubbed=v=>motion&&innerWidth>900&&v.hasAttribute('data-scrub');
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.dataset.failed||scrubbed(v))return;
+ if(e.isIntersecting&&!paused&&!(v.closest('.mmedia')&&!v.classList.contains('on'))){if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
+vids.forEach(v=>{v.addEventListener('error',()=>{v.dataset.failed=1;v.removeAttribute('src');v.load()},{once:true});vio.observe(v)});
+const reobserve=()=>vids.forEach(v=>{vio.unobserve(v);if(paused&&!scrubbed(v))v.pause();vio.observe(v)});
+const pauseBtn=$('#pause');
+pauseBtn.addEventListener('click',()=>{paused=!paused;pauseBtn.setAttribute('aria-pressed',paused);pauseBtn.textContent=paused?'Play motion':'Pause motion';root.classList.toggle('still',paused);reobserve()});
+
+/* header tone · progress · solid bar */
+let ticking=false;
+const toneAt=(x,y)=>{const el=document.elementsFromPoint(x,y).find(e=>!e.closest('.hd,.prog,.jump,.hero-logo')&&e.closest('[data-tone]'));return el?el.closest('[data-tone]').dataset.tone:null};
+const frame=()=>{ticking=false;const max=root.scrollHeight-innerHeight;prog.style.setProperty('--p',max>0?Math.min(1,scrollY/max):0);
+ hd.classList.toggle('solid',scrollY>innerHeight*1.5);const t=toneAt(innerWidth/2,40);if(t)hd.dataset.tone=t;prog.classList.toggle('light',toneAt(innerWidth-24,innerHeight/2)==='light')};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
+const menuBtn=$('.hd-menu');
+const closeMenu=()=>{hd.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);menuBtn.textContent='Menu'};
+menuBtn.addEventListener('click',()=>{const o=hd.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Close':'Menu'});
+const navLinks=$$('.hd-nav a');
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>nio.observe(s));
+
+/* hero rep cues follow the swing */
+const cueMap=[[.5,'Brace','Breathe in · tighten up'],[1.9,'Hinge','Push your hips back'],[3.1,'Drive','Snap the hips through'],[4,'Brace','Breathe in · tighten up'],[5.2,'Hinge','Push your hips back'],[6,'Drive','Snap the hips through'],[6.9,'Brace','Breathe in · tighten up'],[8.7,'Hinge','Push your hips back'],[9.6,'Drive','Snap the hips through'],[99,'Brace','Breathe in · tighten up']];
+const hv=$('.hero-film video'),cue=$('.cue'),cueB=$('.cue b'),cueS=$('.cue small');let cueNow='';
+const setCue=t=>{const c=cueMap.find(c=>t<c[0]);if(!c||c[1]===cueNow)return;cueNow=c[1];cueB.textContent=c[1];cueS.textContent=c[2];
+ if(motion&&!paused)G.fromTo(cueB,{y:24,opacity:0},{y:0,opacity:1,duration:.36,ease:'power3.out'})};
+if(hv.requestVideoFrameCallback){const f=(_,m)=>{setCue(m.mediaTime);hv.requestVideoFrameCallback(f)};hv.requestVideoFrameCallback(f)}else hv.addEventListener('timeupdate',()=>setCue(hv.currentTime));
+
+/* members directory */
+const tabs=$$('.tab'),mp=$('#mp'),mm_=$$('.mmedia>img,.mmedia>video'),mwipe=$('.mmedia .wipe i');
+const MEM=[['No wasted time','Trains before or after work · efficient sessions with a clear plan'],['Find your edge','Chases numbers and personal bests · expert coaching · good equipment · progress you can see'],['Progress not perfection','Getting back into training · guidance and a welcome · never judgment']];
+let cur=0;
+const show=i=>{if(i===cur)return;cur=i;tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});mp.setAttribute('aria-labelledby','t'+i);
+ mp.innerHTML=`<h4>${MEM[i][0]}</h4><p>${MEM[i][1]}</p>`;
+ const swap=()=>{mm_.forEach((m,k)=>m.classList.toggle('on',k===i));const v=mm_[i];if(v.tagName==='VIDEO'){if(!v.getAttribute('src'))v.src=v.dataset.src;if(!paused)v.play().catch(()=>{})}mm_.forEach((m,k)=>{if(k!==i&&m.tagName==='VIDEO')m.pause()})};
+ if(motion){G.timeline().fromTo(mwipe,{yPercent:-102},{yPercent:0,duration:.35,ease:'power2.in'}).add(swap).to(mwipe,{yPercent:102,duration:.5,ease:'expo.out'})}else swap()};
+tabs.forEach((t,k)=>{t.addEventListener('click',()=>show(k));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(k+d+3)%3;tabs[n].focus();show(n)}})});
+if(motion){G.set(mwipe,{yPercent:102});G.set('.sentwipe i',{yPercent:102})}
+
+/* floor buttons for the native scroller */
+const track=$('.floor-track');
+$$('.f-nav button').forEach(b=>b.addEventListener('click',()=>track.scrollBy({left:+b.dataset.dir*track.clientWidth*.88,behavior:RM?'auto':'smooth'})));
+
+/* form */
+const form=$('form'),err=$('.err'),join=$('.join'),F=form.elements;
+form.addEventListener('submit',e=>{e.preventDefault();
+ const n=F.fullname.value.trim(),t=F.mobile.value.replace(/[^\d+]/g,''),m=F.email.value.trim();
+ [F.fullname,F.mobile,F.email,F.consent].forEach(i=>i.removeAttribute('aria-invalid'));
+ let bad=null;
+ if(n.length<2)bad=[F.fullname,'Add your name'];
+ else if(t.replace(/\D/g,'').length<10)bad=[F.mobile,'Add a mobile number the team can reach'];
+ else if(m&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))bad=[F.email,'Check the email or leave it empty'];
+ else if(!F.consent.checked)bad=[F.consent,'Tick the box so the team can contact you'];
+ if(bad){err.textContent=bad[1];bad[0].setAttribute('aria-invalid',true);bad[0].focus();return}
+ err.textContent='';
+ const done=()=>{join.classList.add('done');$('.sent').focus({preventScroll:true})};
+ if(motion){const w=$('.sentwipe i');G.set(w,{yPercent:-102});G.timeline().fromTo(w,{yPercent:-102},{yPercent:0,duration:.35,ease:'power2.in'}).add(done).to(w,{yPercent:102,duration:.6,ease:'expo.out'}).from('.sent .w>span',{y:24,opacity:0,stagger:.12,duration:.6,ease:'power3.out'},'<.1')}else done();
+});
+
+if(motion){
+ /* smooth scroll */
+ let lenis=null;
+ if(window.Lenis){lenis=new Lenis({lerp:.11});lenis.on('scroll',ST.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
+ const jumpEl=$('.jump b');
+ const goTo=t=>{const pinned=ST.getAll().find(s=>s.pin===t);const y=pinned?pinned.start+2:t.getBoundingClientRect().top+scrollY;
+  const far=Math.abs(y-scrollY)>innerHeight*2.2;
+  const land=()=>{t.tabIndex=-1;t.focus({preventScroll:true})};
+  if(!lenis){scrollTo(0,y);land();return}
+  if(far){G.timeline().fromTo(jumpEl,{yPercent:-102},{yPercent:0,duration:.4,ease:'cubic-bezier(.77,0,.175,1)'}).add(()=>{lenis.scrollTo(y,{immediate:true,force:true});ST.update()}).to(jumpEl,{yPercent:102,duration:.55,ease:'expo.out'},'+=.05').add(land)}
+  else lenis.scrollTo(y,{duration:.9,onComplete:land})};
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&$(id);if(!t)return;e.preventDefault();closeMenu();goTo(t)}));
+
+ const mm=G.matchMedia();
+
+ /* hero · intro on a closed wall · then the cut opens · scroll parts the wall · a charcoal path wipe hands over to the idea */
+ mm.add({mob:'(max-width:760px)',desk:'(min-width:761px)'},ctx=>{
+  const mob=ctx.conditions.mob,W=innerWidth,H=Math.max(innerHeight,600),Fp=mob?[.845,.296]:[.855,.367];
+  const vw=Math.max(W,H*16/9),vh=vw*9/16,px=(W-vw)*(mob?.915:.5)+Fp[0]*vw,py=(H-vh)/2+Fp[1]*vh;
+  const d0=.185*H,dEnd=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.abs((y-py)*.866-(x-px)*.5)))+60,D=dEnd-d0,R=W/4+.433*H+60;
+  hero.style.setProperty('--px',px+'px');hero.style.setProperty('--py',py+'px');hero.style.setProperty('--cx',Math.min(px-340,W-250)+'px');
+  $('.hero-mark').style.visibility=(!mob&&py-212<84)?'hidden':'';
+  G.set('.hv',{clearProps:'transform'});G.set('.hv.a',{y:-d0});G.set('.hv.b',{y:d0});G.set('.hero-out i',{y:-R});
+  const tl=G.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:()=>'+='+(mob?1.1:1.4)*innerHeight,pin:true,scrub:.6,anticipatePin:1}});
+  tl.to('.hv.a',{y:-dEnd,ease:'power2.in',duration:.55},0).to('.hv.b',{y:dEnd,ease:'power2.in',duration:.55},0)
+   .to('.hero-copy',{x:-.5*D,y:.866*D,ease:'power2.in',duration:.55},0)
+   .to('.cue',{x:-.5*D,y:.866*D,ease:'power2.in',duration:.55},0)
+   .to('.hero-mark',{x:.5*D,y:-.866*D,ease:'power2.in',duration:.55},0)
+   .fromTo('.hero-out i',{y:-R},{y:R,ease:'power2.inOut',duration:.28},.72);
+  return()=>{['--px','--py','--cx'].forEach(k=>hero.style.removeProperty(k))};
+ });
+
+ /* window depth on fine pointers */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){const qx=G.quickTo('.hero-film','x',{duration:.8,ease:'power3'}),qy=G.quickTo('.hero-film','y',{duration:.8,ease:'power3'});
+  hero.addEventListener('pointermove',e=>{qx(-(e.clientX/innerWidth-.5)*20);qy(-(e.clientY/innerHeight-.5)*12)})}
+
+ /* idea · the line cuts the noise · teal follows the cut · then one quiet sentence */
+ mm.add({mob:'(max-width:760px)',desk:'(min-width:761px)'},ctx=>{
+  const mob=ctx.conditions.mob,st=$('.idea'),nz=$('.noise'),W=innerWidth,H=Math.max(innerHeight,560);
+  const D=[['Guesswork',6,16,'b'],['Notifications',36,13,'s'],['Crowded floor',56,16,'b'],['New message',46,24,'c'],['Meeting moved',4,28,'c'],['Deadlines',24,26,'s'],['Ego lifts',84,24,'s'],
+   ['No plan',32,34,'b'],['Loud music',66,33,'b'],['Work calls',10,40,'s'],['Fad diets',50,44,'s'],['Reminder · gym',60,48,'c'],['Bad form',82,50,'s'],
+   ['Traffic on Shahrah-e-Faisal',8,52,'b'],['Doubt',72,58,'b'],['Too many apps',56,63,'s'],['Late night scrolling',26,65,'s'],['Waiting for a rack',4,71,'s'],['Running late',82,70,'c'],
+   ['Random workouts',40,74,'b'],['Start on Monday',78,81,'s'],['Burnout',6,84,'b'],['Which workout today?',62,89,'s'],['Someone else’s playlist',30,90,'s']];
+  const M=[['Guesswork',6,16,'b'],['Notifications',52,13,'s'],['Crowded floor',36,24,'b'],['New message',6,29,'c'],['No plan',8,37,'b'],['Deadlines',62,35,'s'],['Loud music',40,46,'b'],
+   ['Work calls',6,49,'s'],['Doubt',10,58,'b'],['Bad form',66,61,'s'],['Late night scrolling',34,66,'s'],['Random workouts',8,73,'b'],['Running late',56,80,'c'],['Burnout',48,86,'b'],['Too many apps',6,89,'s']];
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  nz.innerHTML=(mob?M:D).map(([t,x,y,k])=>{const fs=k==='b'?(mob?34:44+rnd()*30):k==='s'?(mob?14:16+rnd()*6):0;
+   return `<span class="nz ${k==='b'?'b':k==='c'?'chip':''}" style="left:${x}%;top:${y}%;${fs?'font-size:'+Math.round(fs)+'px':''}">${t}</span>`}).join('');
+  const els=$$('.nz',nz),pmin=-.5*W,pmax=.866*H,pc=-.25*W+.433*H,s0=pmin-pc-80,s1=pmax-pc+80;
+  G.set(['.sweep','.idea-fill'],{rotation:30,x:-.5*s0,y:.866*s0});
+  G.set(['.idea-txt h2','.idea-p'],{opacity:0});
+  const words=G.timeline({paused:true}).set(['.idea-txt h2','.idea-p'],{opacity:1}).from('.idea .w>span',{y:24,opacity:0,stagger:.12,duration:.7,ease:'power3.out'}).from('.idea-p',{y:24,opacity:0,duration:.7,ease:'power3.out'},'-=.5');
+  const tl=G.timeline({scrollTrigger:{trigger:st,start:'top top',end:mob?'+=150%':'+=180%',pin:true,scrub:.6,onUpdate:s=>{s.progress>.62?words.play():words.reverse()}}});
+  tl.to(['.sweep','.idea-fill'],{x:-.5*s1,y:.866*s1,ease:'none',duration:.6},0);
+  els.forEach(el=>{const x=el.offsetLeft+el.offsetWidth/2,y=el.offsetTop+el.offsetHeight/2,p=-.5*x+.866*y;
+   const t=.6*(p-pmin+80)/(pmax-pmin+160);tl.to(el,{x:'+=70',y:'+=40',opacity:0,duration:.04,ease:'power2.out'},Math.max(0,t-.015))});
+  tl.to('.sweep',{opacity:0,duration:.04},.6).to({},{duration:.4},.6);
+  return()=>{nz.innerHTML='';words.kill();G.set(['.idea-txt h2','.idea-p','.sweep','.idea-fill'],{clearProps:'all'})};
+ });
+
+ /* method · blocks rise from the baseline · the line climbs tread to riser */
+ mm.add('(min-width:901px)',()=>{
+  const stair=$('.stair'),steps=$$('.step',stair),svg=$('.stair-line');
+  const pts=()=>{const p=[];steps.forEach((s,i)=>{const x=s.offsetLeft,y=s.offsetTop,w=s.offsetWidth;if(i)p.push([x-10,p[p.length-1][1]]),p.push([x-10,y-14]);else p.push([x,y-14]);p.push([x+w,y-14])});return p};
+  svg.innerHTML='<path fill="none" stroke="#E9782C" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><use href="#arrow" width="34" height="24" fill="#E9782C"/>';
+  const path=$('path',svg),u=$('use',svg);
+  const draw=()=>{svg.setAttribute('viewBox',`0 0 ${stair.clientWidth} ${stair.clientHeight}`);path.setAttribute('d','M'+pts().map(q=>q.join(',')).join('L'))};
+  draw();
+  G.fromTo(steps,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.9,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:stair,start:'top 80%'}});
+  const tl=G.timeline({scrollTrigger:{trigger:stair,start:'top 70%',end:'bottom 50%',scrub:.6,onRefresh:draw}});
+  tl.to(path,{strokeDashoffset:0,ease:'none',duration:1});
+  tl.eventCallback('onUpdate',()=>{const L=path.getTotalLength();if(!L)return;const pt=path.getPointAtLength(L*tl.progress()),pt2=path.getPointAtLength(Math.max(0,L*tl.progress()-2));
+   const a=Math.atan2(pt.y-pt2.y,pt.x-pt2.x)*180/Math.PI;u.setAttribute('transform',`translate(${pt.x},${pt.y}) rotate(${a}) translate(-30,-12)`)});
+ });
+
+ /* floor · walk sideways · each scene arrives on a 30° wipe · the sprint follows the scroll */
+ mm.add('(min-width:901px)',()=>{
+  floor.classList.remove('floor-native');
+  const dist=()=>track.scrollWidth-innerWidth,dir=$$('.f-dir b');
+  const tw=G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:floor,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,
+   onUpdate:s=>{const k=Math.min(dir.length-1,Math.round(s.progress*(dir.length-1)));dir.forEach((d,i)=>d.classList.toggle('on',i===k))}}});
+  $$('.floor .frame').forEach(f=>{
+   G.fromTo($('.wipe i',f),{yPercent:0},{yPercent:102,ease:'none',scrollTrigger:{trigger:f,containerAnimation:tw,start:'left 95%',end:'left 70%',scrub:true}});
+   G.fromTo($('video,img',f),{x:-56},{x:56,ease:'none',scrollTrigger:{trigger:f,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+  });
+  const cv=$('video[data-scrub]');let want=0;
+  const seek=()=>{if(cv.readyState>0&&!cv.seeking&&Math.abs(cv.currentTime-want)>.02)cv.currentTime=want};
+  cv.addEventListener('seeked',seek);cv.loop=false;
+  ST.create({trigger:floor,start:'top bottom',once:true,onEnter:()=>{cv.preload='auto';if(!cv.getAttribute('src'))cv.src=cv.dataset.src;cv.pause()}});
+  ST.create({trigger:cv.closest('.frame'),containerAnimation:tw,start:'left 90%',end:'right 40%',scrub:true,onUpdate:s=>{if(cv.duration){want=s.progress*(cv.duration-.05);seek()}}});
+  return()=>{floor.classList.add('floor-native');cv.removeEventListener('seeked',seek);cv.loop=true;reobserve()};
+ });
+
+ /* bands at the pace of the scroll */
+ const bands=$('.bands');
+ G.fromTo('.b1>div',{x:0},{x:()=>-.6*(innerHeight+bands.offsetHeight),ease:'none',scrollTrigger:{trigger:bands,start:'top bottom',end:'bottom top',scrub:.4,invalidateOnRefresh:true}});
+ G.fromTo('.b2>div',{x:()=>-.6*(innerHeight+bands.offsetHeight)},{x:0,ease:'none',scrollTrigger:{trigger:bands,start:'top bottom',end:'bottom top',scrub:.4,invalidateOnRefresh:true}});
+
+ /* reveals · created after every pin so their positions are right */
+ $$('[data-split]').forEach(h=>{if(h.closest('.idea,.hero,.sent'))return;
+  G.from($$('.w>span',h),{y:24,opacity:0,duration:.7,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:h,start:'top 86%'}})});
+ $$('[data-reveal]').forEach(el=>G.from(el,{y:24,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+ G.fromTo('.join .frame .wipe i',{yPercent:0},{yPercent:102,ease:'expo.out',duration:.9,scrollTrigger:{trigger:'.join .frame',start:'top 80%'}});
+ G.fromTo('.wallsign .board',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.8,ease:'expo.out',scrollTrigger:{trigger:'.wallsign',start:'top 70%'}});
+ G.from('#fChev',{y:-260,opacity:0,duration:.5,ease:'power4.out',scrollTrigger:{trigger:'.ft-logo',start:'top 80%'}});
+
+ /* intro · blocks rise · light runs the path · the marker drops · the wall opens · ~1.2 s · once per visit */
+ const first=root.classList.contains('first');
+ if(first){
+  lenis&&lenis.stop();
+  const d0=parseFloat(G.getProperty('.hv.b','y'))||166;
+  const itl=G.timeline({delay:.1});
+  itl.from('#iB path',{y:780,duration:.5,ease:'power3.out',stagger:.08})
+   .fromTo('#iCut',{y:-1100},{y:1000,duration:.35,ease:'power2.inOut'},.3)
+   .from('#iChev',{y:-300,opacity:0,duration:.3,ease:'power4.out'},.55)
+   .from('#iWord',{y:30,opacity:0,duration:.3,ease:'power2.out'},.6)
+   .to('.hero-logo',{opacity:0,duration:.2},1.05)
+   .addLabel('split',1.15)
+   .call(()=>{lenis&&lenis.start();root.classList.remove('first');try{sessionStorage.setItem('ozgI',1)}catch(_){}},null,'split')
+   .fromTo('.hv.a',{y:0},{y:-d0,duration:.6,ease:'power3.inOut'},'split').fromTo('.hv.b',{y:0},{y:d0,duration:.6,ease:'power3.inOut'},'split')
+   .fromTo('.hv',{backgroundColor:'#434345',opacity:1},{backgroundColor:'#1F696A',opacity:.9,duration:.6,ease:'power2.inOut'},'split')
+   .from('#hero-h .w>span',{y:24,opacity:0,stagger:.12,duration:.6,ease:'power3.out'},'split+=.25')
+   .from('.hero-side',{opacity:0,y:12,duration:.5,ease:'power3.out'},'split+=.55').from(['.cue','.hero-mark','.hd','.prog'],{opacity:0,duration:.5,ease:'power2.out',stagger:.05},'split+=.6')
+   .set('.hero-logo',{display:'none'});
+  const skip=()=>{if(itl.time()<itl.labels.split)itl.seek('split').timeScale(1.6)};
+  ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,skip,{once:true,passive:true}));
+ }
+
+ addEventListener('load',()=>ST.refresh());
+ document.fonts&&document.fonts.ready.then(()=>ST.refresh());
+}
+}
+</script>
+</body>
+</html>
