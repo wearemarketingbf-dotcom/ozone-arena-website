@@ -455,9 +455,23 @@
 /* 404 · the unclosed orbit rests · no loop */
 .motion.calm .nf__spin { animation: none; }
 
-/* zones · the Gym zone hands over to O’ZONE GYM · its own logo and site */
-.zs__gym { margin-top: 26px; padding: 22px 0 4px; border-top: 1px solid var(--line-d); display: grid; grid-template-columns: auto 1fr; gap: 14px 22px; align-items: center; }
-.zs__glogo { grid-row: span 2; width: 96px; height: auto; color: var(--linen); }
-.zs__gline { font-size: 14.5px; line-height: 1.5; color: var(--ink-d); }
-.zs__gym .btn { justify-self: start; }
-@media (max-width: 599px) { .zs__gym { grid-template-columns: 1fr; } .zs__glogo { grid-row: auto; width: 84px; } }
+/* zones · the Gym and Restaurant zones hand over to O’ZONE GYM and JOVIE · their own logos and sites */
+.zs__sub { margin-top: 26px; padding: 22px 0 4px; border-top: 1px solid var(--line-d); display: grid; grid-template-columns: auto 1fr; gap: 14px 22px; align-items: center; }
+.zs__slogo { grid-row: span 2; width: 96px; height: auto; color: var(--linen); }
+.zs__sline { font-size: 14.5px; line-height: 1.5; color: var(--ink-d); }
+.zs__sub .btn { justify-self: start; }
+@media (max-width: 599px) { .zs__sub { grid-template-columns: 1fr; } .zs__slogo { grid-row: auto; width: 84px; } }
+.zs__slogo--jv { width: 92px; }
+/* celebrations · Urban Shore on the rooftop */
+.usb { background: var(--navy); color: var(--linen); padding: clamp(80px, 9vw, 130px) 0 clamp(40px, 5vw, 70px); }
+.usb__media { position: relative; border-radius: 18px; overflow: hidden; }
+.usb__media img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 498; object-fit: cover; }
+.usb__text { display: grid; grid-template-columns: auto 1fr; gap: 28px clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 52px); max-width: 980px; }
+.usb__logo { width: 80px; height: auto; margin-top: 6px; }
+.usb__line { font-size: 17px; line-height: 1.6; color: var(--ink-d); margin-top: 20px; max-width: 54ch; }
+.usb .actions { margin-top: 28px; }
+@media (max-width: 759px) { .usb__media img { aspect-ratio: 4 / 3; object-position: 50% 60%; } .usb__text { grid-template-columns: 1fr; } .usb__logo { width: 64px; } }
+/* story · the O’ZONE family · gym and restaurant marks */
+.fam__svg { width: 70px; height: auto; color: var(--linen); }
+.fam__a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .4s var(--ease); }
+.fam__a:hover, .fam__a:focus-visible { background-size: 100% 1.5px; }
