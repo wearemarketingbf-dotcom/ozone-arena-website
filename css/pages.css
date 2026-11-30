@@ -454,3 +454,10 @@
 }
 /* 404 · the unclosed orbit rests · no loop */
 .motion.calm .nf__spin { animation: none; }
+
+/* zones · the Gym zone hands over to O’ZONE GYM · its own logo and site */
+.zs__gym { margin-top: 26px; padding: 22px 0 4px; border-top: 1px solid var(--line-d); display: grid; grid-template-columns: auto 1fr; gap: 14px 22px; align-items: center; }
+.zs__glogo { grid-row: span 2; width: 96px; height: auto; color: var(--linen); }
+.zs__gline { font-size: 14.5px; line-height: 1.5; color: var(--ink-d); }
+.zs__gym .btn { justify-self: start; }
+@media (max-width: 599px) { .zs__gym { grid-template-columns: 1fr; } .zs__glogo { grid-row: auto; width: 84px; } }
