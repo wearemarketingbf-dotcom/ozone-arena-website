@@ -347,7 +347,7 @@
       // who · which circles
       const names = who.length ? who.join(' · ') : 'Pick who is coming';
       fit(names, 500, 40, 940); ctx.fillStyle = who.length ? LINEN : 'rgba(240,236,225,.5)'; ctx.fillText(names, W / 2, 1140);
-      const zn = ZONES.filter(z => lit.has(z.id)).map(z => z.name).join(' · ');
+      const zn = '';
       if (zn) { fit(zn, 500, 28, 960); ctx.fillStyle = GOLD; ctx.fillText(zn, W / 2, 1192); }
       // tagline
       ctx.font = '600 44px Montserrat';

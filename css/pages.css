@@ -475,3 +475,8 @@
 .fam__svg { width: 70px; height: auto; color: var(--linen); }
 .fam__a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .4s var(--ease); }
 .fam__a:hover, .fam__a:focus-visible { background-size: 100% 1.5px; }
+
+/* zones · coming soon · the arch and the detail stay soft and black and white */
+.zs.is-soon .zs__iris img, .zs.is-soon .zs__detail img { filter: grayscale(1) blur(12px) brightness(.8); transform: scale(1.12); }
+.zs.is-soon .zs__h { opacity: .9; }
+.zs__soon { margin-top: 22px; font-size: 16px; line-height: 1.6; color: var(--ink-d); max-width: 40ch; }
