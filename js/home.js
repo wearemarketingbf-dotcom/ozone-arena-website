@@ -40,9 +40,9 @@
       `<li role="presentation" style="--a0:${STEP * i}deg;--d:${300 + i * 90}ms">` +
       `<button class="zb" type="button" role="tab" id="zt-${z.id}" aria-controls="zpanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">` +
       `<span class="zb__c">${icon(z.id)}</span><span class="zb__l">${z.name}</span></button></li>`);
-    layers.insertAdjacentHTML('beforeend', `<div class="zl${i === 0 ? ' on' : ''}${z.soon ? ' is-soon' : ''}">${media(z, true)}</div>`);
+    layers.insertAdjacentHTML('beforeend', `<div class="zl${i === 0 ? ' on' : ''}">${media(z, true)}</div>`);
     track.insertAdjacentHTML('beforeend',
-      `<article class="card${z.soon ? ' is-soon' : ''}" aria-label="${z.name}"><div class="card__arch arch arch--rise">${media(z, false)}<p class="vis-tag">Visualisation</p></div>` +
+      `<article class="card" aria-label="${z.name}"><div class="card__arch arch arch--rise">${media(z, false)}<p class="vis-tag">Visualisation</p></div>` +
       `<div class="card__body"><span class="card__ic">${icon(z.id)}</span><h3 class="card__n">${z.name}</h3><p class="card__l">${z.line}</p></div></article>`);
   });
   $$('.js-zn, .js-dn').forEach(el => { el.textContent = pad(N); });

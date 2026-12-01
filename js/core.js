@@ -19,17 +19,15 @@
 
   /* ---------- zones · remove or reorder a zone here and every page follows ---------- */
   const ZONES = [
-    { id: 'lounge', name: 'Lounge', line: 'Sink in and stay a while', img: 'assets/zone-lounge.webp', alt: 'A family reading and talking around a glowing round table in the lounge', soon: true },
-    { id: 'cafe', name: 'Café', line: 'Long talks over a warm cup', img: 'assets/zone-cafe.webp', alt: 'Friends laughing over coffee and pastries at a marble café table', soon: true },
+    { id: 'lounge', name: 'Lounge', line: 'Sink in and stay a while', img: 'assets/zone-lounge.webp', alt: 'A family reading and talking around a glowing round table in the lounge' },
+    { id: 'cafe', name: 'Café', line: 'Long talks over a warm cup', img: 'assets/zone-cafe.webp', alt: 'Friends laughing over coffee and pastries at a marble café table' },
     { id: 'restaurant', name: 'Restaurant', line: 'Every generation at one table', img: 'assets/zone-restaurant.webp', alt: 'Three generations sharing a meal at one round restaurant table' },
-    { id: 'gaming', name: 'Gaming', line: 'Bring your player two', img: 'assets/zone-gaming.webp', alt: 'Friends cheering together in front of gaming screens', soon: true },
-    { id: 'kids', name: 'Kids', line: 'Little ones run the show', img: 'assets/zone-kids.webp', alt: 'Children climbing and playing on soft cream play shapes', soon: true },
-    { id: 'wellness', name: 'Wellness', line: 'Slow down and breathe', img: 'assets/zone-wellness.webp', alt: 'Two women resting in calm meditation in a warm wood room', soon: true },
-    { id: 'gym', name: 'Gym', line: 'Train with your people', img: 'assets/zone-gym.webp', alt: 'A coach guiding a member through a kettlebell lift', soon: true },
-    { id: 'studio', name: 'Studio', line: 'Together on the mat', img: 'assets/zone-studio.webp', alt: 'A class lying in a circle on the studio floor seen from above', soon: true }
+    { id: 'gaming', name: 'Gaming', line: 'Bring your player two', img: 'assets/zone-gaming.webp', alt: 'Friends cheering together in front of gaming screens' },
+    { id: 'kids', name: 'Kids', line: 'Little ones run the show', img: 'assets/zone-kids.webp', alt: 'Children climbing and playing on soft cream play shapes' },
+    { id: 'wellness', name: 'Wellness', line: 'Slow down and breathe', img: 'assets/zone-wellness.webp', alt: 'Two women resting in calm meditation in a warm wood room' },
+    { id: 'gym', name: 'Gym', line: 'Train with your people', img: 'assets/zone-gym.webp', alt: 'A coach guiding a member through a kettlebell lift' },
+    { id: 'studio', name: 'Studio', line: 'Together on the mat', img: 'assets/zone-studio.webp', alt: 'A class lying in a circle on the studio floor seen from above' }
   ];
-  // circles that open later · name stays · details wait · shown soft and black and white
-  ZONES.forEach(z => { if (z.soon) z.line = 'Coming soon'; });
   // who is in your circle · each family member lights the zones they would most likely love · a suggestion only
   const FAMILY = [
     { id: 'mum', name: 'Mum', zones: ['cafe', 'wellness'] },
@@ -124,8 +122,8 @@
   /* ---------- data driven content ---------- */
   // a zone removed from ZONES disappears from every page
   $$('[data-zone-item]').forEach(el => { if (!zoneById(el.dataset.zoneItem)) el.remove(); });
-  $$('.js-zone-list').forEach(el => { el.textContent = 'Many circles under one roof · opening one by one'; });
-  $$('.js-zone-list-lc').forEach(el => { el.textContent = 'many circles under one roof · opening one by one'; });
+  $$('.js-zone-list').forEach(el => { const s = zoneSentence(); el.textContent = s.charAt(0).toUpperCase() + s.slice(1) + ' under one roof'; });
+  $$('.js-zone-list-lc').forEach(el => { el.textContent = zoneSentence(); });
   $$('.js-zone-count').forEach(el => { el.textContent = pad(ZONES.length); });
 
   // L1 · WhatsApp and Instagram stay visible placeholders and are not links until they are real
@@ -209,7 +207,7 @@
 
   /* ================= chips · zone checkboxes and occasion radios from the data ================= */
   $$('.chips[data-chips="zones"]').forEach(c => {
-    c.innerHTML = ZONES.map(z => `<label class="chip"><input type="checkbox" name="zones" value="${z.name}" data-zone="${z.id}"><span>${icon(z.id)}${z.name}${z.soon ? '<em class="chip__soon">Soon</em>' : ''}</span></label>`).join('');
+    c.innerHTML = ZONES.map(z => `<label class="chip"><input type="checkbox" name="zones" value="${z.name}" data-zone="${z.id}"><span>${icon(z.id)}${z.name}</span></label>`).join('');
   });
   $$('.chips[data-chips="occasion"]').forEach(c => {
     const type = c.dataset.type || 'radio';

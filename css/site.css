@@ -743,15 +743,11 @@ html:not(.js) .orbit, html:not(.js) .deck, html:not(.js) .zones__now, html:not(.
 .hfam__card:hover .hfam__arr { transform: translateX(4px); }
 @media (max-width: 999px) { .hfam__head { grid-template-columns: 1fr; } .hfam__list { grid-template-columns: 1fr; max-width: 560px; } }
 
-/* coming soon · circles that open later keep their name · their pictures go soft and black and white */
-.is-soon img, .is-soon video, img.is-soon { filter: grayscale(1) blur(10px) brightness(.8); transform: scale(1.12); }
-.zl.is-soon img, .zl.is-soon video { filter: grayscale(1) blur(14px) brightness(.7); }
+/* coming soon · brands that open later · their name logo and pictures go soft and black and white · the zones stay as they are */
+.bname { display: inline-block; filter: blur(6px); user-select: none; }
+.brand-soon svg, .brand-soon .hfam__logo img, .brand-soon .fam__logo img { filter: grayscale(1) blur(5px); }
+.hfam__card.brand-soon .hfam__img img { filter: grayscale(1) blur(10px) brightness(.8); transform: scale(1.12); }
+.hfam__card.brand-soon { cursor: default; }
+.hfam__card.brand-soon:hover { box-shadow: inset 0 0 0 1px var(--line-d); }
 .soon-chip { display: inline-block; padding: 6px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.2; }
-.chip__soon { font-style: normal; margin-left: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.card.is-soon .card__l, .hfam__card.is-soon .hfam__k { color: var(--gold); }
-.hfam__card.is-soon { cursor: default; }
-.hfam__card.is-soon:hover { box-shadow: inset 0 0 0 1px var(--line-d); }
-.hfam__card.is-soon .hfam__img img { transform: scale(1.12); }
-.hfam__q { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--gold); position: relative; }
-.hfam__q::after { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: var(--gold); }
-.fam__item.is-soon h3 { opacity: .8; }
+.zs__sub.brand-soon .soon-chip { justify-self: start; }
